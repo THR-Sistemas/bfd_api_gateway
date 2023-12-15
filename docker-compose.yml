@@ -1,0 +1,18 @@
+version: "3.2"
+services:
+    bfdias_php:
+        build: ./docker/php
+        container_name: bfdias-backend
+        ports:
+          - "8001:80"
+        volumes:
+          - ./:/var/www/html
+        networks:
+          - bfdias
+        restart: always
+
+networks:
+  bfdias:
+    external:
+      name: bfdias
+
